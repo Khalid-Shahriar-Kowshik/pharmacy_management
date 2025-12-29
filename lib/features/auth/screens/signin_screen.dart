@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:pharmacy_store_management_app/theme/color_theme.dart';
 
-class SignupScreen extends StatefulWidget {
-  const SignupScreen({super.key});
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
 
   @override
-  State<SignupScreen> createState() => _SignupScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
-class _SignupScreenState extends State<SignupScreen>
+class _SignInScreenState extends State<SignInScreen>
     with TickerProviderStateMixin {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  bool _rememberMe = false;
 
   late AnimationController _imageAnimationController;
   late AnimationController _formAnimationController;
   late Animation<Offset> _imageSlideAnimation;
   late Animation<double> _formFadeAnimation;
-
 
   static const _enabledBorder = UnderlineInputBorder(
     borderSide: BorderSide(color: Colors.grey),
@@ -36,12 +36,10 @@ class _SignupScreenState extends State<SignupScreen>
       vsync: this,
     );
 
-    
     _formAnimationController = AnimationController(
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
-
 
     _imageSlideAnimation =
         Tween<Offset>(begin: const Offset(0, -1.5), end: Offset.zero).animate(
@@ -51,11 +49,9 @@ class _SignupScreenState extends State<SignupScreen>
           ),
         );
 
-
     _formFadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
       CurvedAnimation(parent: _formAnimationController, curve: Curves.easeIn),
     );
-
 
     _imageAnimationController.forward().then((_) {
       _formAnimationController.forward();
@@ -195,7 +191,34 @@ class _SignupScreenState extends State<SignupScreen>
                             ),
                           ],
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Checkbox(
+                                  value: _rememberMe,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      _rememberMe = value ?? false;
+                                    });
+                                  },
+                                  activeColor: ColorTheme.primary,
+                                ),
+                                const Text('Remember Me'),
+                              ],
+                            ),
+                            TextButton(
+                              onPressed: () {},
+                              child: const Text(
+                                'Forgot Password?',
+                                style: TextStyle(color: ColorTheme.primary),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
                         ElevatedButton(
                           onPressed: _submit,
                           style: ElevatedButton.styleFrom(
@@ -208,20 +231,11 @@ class _SignupScreenState extends State<SignupScreen>
                           child: const Text('Log in'),
                         ),
                         const SizedBox(height: 12),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextButton(
-                              onPressed: () {},
-                              child: const Text('Forgot password?'),
-                            ),
-                            TextButton(
-                              onPressed: () {},
-                              child: const Text(
-                                "Don't have an account? Sign up",
-                              ),
-                            ),
-                          ],
+                        Center(
+                          child: TextButton(
+                            onPressed: () {},
+                            child: const Text("Don't have an account? Sign up"),
+                          ),
                         ),
                       ],
                     ),

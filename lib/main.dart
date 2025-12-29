@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pharmacy_store_management_app/features/auth/screens/signin_screen.dart';
+import 'package:pharmacy_store_management_app/features/auth/screens/signup_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,7 +15,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: SignupScreen(),
+      home: SignInScreen(),
     );
   }
 }
